@@ -1,7 +1,4 @@
 // API-key auth with OAuth disabled.
-
-
-// API-key auth with OAuth disabled.
 import { describe, it, beforeAll, afterAll } from '@jest/globals';
 import assert from 'node:assert/strict';
 import { startApp } from './helpers.js';
@@ -20,15 +17,6 @@ const { requireAuth } = await import('../middleware/auth.js');
 
 let app;
 beforeAll(async () => { app = await startApp(requireAuth); });
-//afterAll(async () => { await app.close(); });
-/*afterAll(async () => {
-  if (app && typeof app.close === 'function') {
-    await new Promise(resolve => app.close(resolve));
-  }
-  if (idp && typeof idp.close === 'function') {
-    await new Promise(resolve => idp.close(resolve));
-  }
-});*/
 async function closeServer(srv) {
   if (!srv || typeof srv.close !== 'function') return;
   srv.closeIdleConnections?.();
@@ -56,12 +44,6 @@ describe('API Key Authentication Test Suite', () => {
     const res = await get({ Authorization: `Basic ${KEY_A}` });
     assert.equal(res.status, 401);
   });
-
- /* it('valid first key -> 200', async () => {
-    const res = await get({ Authorization: `Bearer ${KEY_A}` });
-    assert.equal(res.status, 200);
-    assert.deepEqual(await res.json(), { ok: true, user: null });
-  });*/
 
   it('valid first key -> 200', async () => {
     const res = await get({ Authorization: `Bearer ${KEY_A}` });
