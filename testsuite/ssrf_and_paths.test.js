@@ -1,6 +1,4 @@
 // SSRF guard for http_get and path containment for the filesystem tools.
-
-// SSRF guard for http_get and path containment for the filesystem tools.
 import { describe, it, beforeAll, afterAll } from '@jest/globals';
 import assert from 'node:assert/strict';
 import http from 'node:http';
