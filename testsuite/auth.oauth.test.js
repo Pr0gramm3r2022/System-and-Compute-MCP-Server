@@ -1,5 +1,3 @@
-
-
 // OAuth (JWT) auth against a local fake identity provider serving a JWKS.
 import { describe, it, beforeAll, afterAll } from '@jest/globals';
 import assert from 'node:assert/strict';
@@ -40,7 +38,6 @@ const sign = (claims = {}, opts = {}, key = privateKey) =>
 
 let app;
 beforeAll(async () => { app = await startApp(requireAuth); });
-//afterAll(async () => { await app.close(); await new Promise(r => idp.close(r)); });
 async function closeServer(srv) {
   if (!srv || typeof srv.close !== 'function') return;
   srv.closeIdleConnections?.();
@@ -50,15 +47,6 @@ async function closeServer(srv) {
     new Promise(resolve => setTimeout(resolve, 1500))
   ]);
 }
-/*afterAll(async () => {
-  if (app && typeof app.close === 'function') {
-    await new Promise(resolve => app.close(resolve));
-  }
-  if (idp && typeof idp.close === 'function') {
-    await new Promise(resolve => idp.close(resolve));
-  }
-});*/
-
 afterAll(async () => {
   await closeServer(typeof idp !== 'undefined' ? idp : null);
   await closeServer(app);
