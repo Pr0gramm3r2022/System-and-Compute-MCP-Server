@@ -1,17 +1,3 @@
-/*import { sanitizeInput } from '../utils/sanitize.js'
-
-server.setRequestHandler(CallToolRequestSchema, async (request) => {
-  const { name, arguments: args } = request.params
-  
-  const cleanArgs = Object.fromEntries(
-    Object.entries(args).map(([k, v]) => 
-      [k, typeof v === 'string' ? sanitizeInput(v) : v]
-    )
-  )
-  
-  // proceed with cleanArgs
-})*/
-
 import { sanitizeInput } from '../utils/sanitize.js'
 
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
